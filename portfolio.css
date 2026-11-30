@@ -72,3 +72,49 @@ footer {
         padding: 18px;
     }
 }
+
+button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    background-color: white;
+    color: #172b40;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+body.layout-b header {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    top: 0;
+    left: 0;
+}
+
+body.layout-b nav {
+    flex-direction: column;
+}
+
+body.layout-b main {
+    margin-left: 270px;
+}
+
+body.layout-b footer {
+    margin-left: 250px;
+}
+
+@media (max-width: 700px) {
+    body.layout-b header {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    body.layout-b main {
+        margin: 20px auto;
+    }
+
+    body.layout-b footer {
+        margin-left: 0;
+    }
+}
