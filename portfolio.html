@@ -4,219 +4,369 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masud Mohammad Amin | Portfolio</title>
     <link rel="stylesheet" href="portfolio.css">
-    <title>My Professional Portfolio</title>
 </head>
+
 <body>
 
     <header>
         <h1>Masud Mohammad Amin</h1>
-        <p>Information Technology Student | Aspiring AI Software Engineer</p>
 
-        <nav>
+        <p>
+            Information Technology Student |
+            Aspiring AI Software Engineer
+        </p>
+
+        <nav aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#resume">Resume</a>
             <a href="#profiles">Profiles</a>
         </nav>
-        <button onclick="switchLayout()">Switch Layout</button>
+
+        <button id="layoutButton"
+                onclick="switchLayout()"
+                aria-pressed="false">
+            Switch to Layout B
+        </button>
     </header>
 
     <main>
+
+        <!-- About Me -->
+
         <section id="about">
             <h2>About Me</h2>
+
             <p>
-                I am an Information Technology student at NJIT
-                interested in software development, artificial
-                intelligence, and networking.
+                I am an Information Technology student at
+                New Jersey Institute of Technology interested
+                in software development, artificial intelligence,
+                and networking.
+            </p>
+
+            <p>
+                I enjoy developing applications, exploring new
+                technologies, and solving technical problems.
+                My goal is to become an AI Software Engineer.
             </p>
         </section>
 
-  
-<section id="projects">
-    <h2>My Projects</h2>
+        <!-- Projects -->
 
-    <article>
-        <h3>Family Sudoku — Creative Project</h3>
+        <section id="projects">
+            <h2>My Projects</h2>
 
-        <p><strong>Status:</strong> In Progress</p>
+            <article>
 
-        <h4>Project Overview</h4>
-        <p>
-            Family Sudoku is a creative version of traditional
-            Sudoku that replaces numbers with nine different
-            family characters.
-        </p>
+                <span class="project-number">01</span>
 
-        <h4>Project Goal</h4>
-        <p>
-            The goal is to make Sudoku more visually engaging
-            while maintaining its original puzzle rules.
-        </p>
+                <h3>Family Sudoku</h3>
 
-        <h4>Design Decisions</h4>
-        <p>
-            Each family character has a unique appearance
-            to help players distinguish between characters.
-            AI-assisted design was explored during development.
-        </p>
+                <p class="project-type">Creative Project</p>
 
-        <h4>Next Steps</h4>
-        <p>
-            Continue developing the application and test
-            its gameplay, usability, and account features.
-        </p>
+                <span class="status">In Progress</span>
 
-        <a href="https://mmm286masud.github.io/family-sudoku/">
-            View Project Research
-        </a>
-    </article>
-    
-<article>
-    <h3>Bench & Bolt — Group Project</h3>
+                <h4>Project Overview</h4>
 
-    <p><strong>Status:</strong> In Progress</p>
+                <p>
+                    Family Sudoku is a creative version of
+                    traditional Sudoku that replaces numbers
+                    with nine different family characters.
+                </p>
 
-    <h4>Project Overview</h4>
-    <p>
-        Bench & Bolt is a repair inquiry management
-        application designed for a fictional bicycle
-        repair shop.
-    </p>
+                <h4>Project Goal</h4>
 
-    <h4>Problem</h4>
-    <p>
-        The repair shop receives inquiries through
-        different channels and needs a central system
-        to organize and manage repair requests.
-    </p>
+                <p>
+                    The goal is to make Sudoku more visually
+                    engaging while maintaining its original
+                    puzzle rules.
+                </p>
 
-    <h4>Project Goal</h4>
-    <p>
-        Create a simple application that allows the
-        shop coordinator to review repair inquiries
-        and manage their status.
-    </p>
+                <h4>Design Decisions</h4>
 
-    <h4>Team Collaboration</h4>
-    <p>
-        This project is being developed with a classmate
-        as part of the IS218 group project.
-    </p>
+                <p>
+                    Each family character has a unique
+                    appearance to help players distinguish
+                    between characters. AI-assisted design
+                    was explored during development.
+                </p>
 
-    <h4>Next Steps</h4>
-    <p>
-        Complete the application, test its functionality,
-        and collect customer feedback.
-    </p>
-</article>
+                <h4>Next Steps</h4>
 
-</section>
+                <p>
+                    Continue developing the application and
+                    test its gameplay, usability, and account
+                    features.
+                </p>
 
+                <div class="project-links">
 
+                    <a href="https://mmm286masud.github.io/family-sudoku/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Project Research
+                    </a>
 
-<section id="resume">
-    <h2>Resume Draft</h2>
+                    <!-- Replace with actual repository link -->
 
-    <h3>Professional Summary</h3>
-    <p>
-        Information Technology student at NJIT with
-        interests in software development, artificial
-        intelligence, networking, and problem-solving.
-        Experienced in academic software projects,
-        team collaboration, and customer service.
-    </p>
+                    <span class="pending-link">
+                        Repository link pending
+                    </span>
 
-    <h3>Education</h3>
+                </div>
 
-    <p>
-        <strong>New Jersey Institute of Technology</strong>
-        <br>
-        Bachelor's Degree in Information Technology
-        — In Progress
-    </p>
+            </article>
 
-    <p>
-        <strong>County College of Morris</strong>
-        <br>
-        Associate Degree in Computer Science
-    </p>
+            <article>
 
-    <h3>Technical Skills</h3>
+                <span class="project-number">02</span>
 
-    <ul>
-        <li>Programming: Python, C#, JavaScript</li>
-        <li>Web Development: HTML and CSS</li>
-        <li>Game Development: Unity</li>
-        <li>Operating Systems: Windows and Linux</li>
-        <li>Networking Fundamentals</li>
-        <li>Version Control: Git and GitHub</li>
-        <li>Software Testing and Debugging</li>
-    </ul>
+                <h3>Bench &amp; Bolt</h3>
 
-    <h3>Work Experience</h3>
+                <p class="project-type">Group Project</p>
 
-    <p><strong>Macy's — Retail Associate</strong></p>
+                <span class="status">In Progress</span>
 
-    <ul>
-        <li>Collaborate with team members.</li>
-        <li>Assist customers and resolve problems.</li>
-        <li>Support merchandise and inventory operations.</li>
-    </ul>
+                <h4>Project Overview</h4>
 
-    <h3>Professional Development</h3>
+                <p>
+                    Bench &amp; Bolt is a repair inquiry
+                    management application designed for a
+                    fictional bicycle repair shop.
+                </p>
 
-    <ul>
-        <li>Preparing for the Cisco CCNA certification.</li>
-        <li>Developing software and game projects.</li>
-        <li>Exploring AI software engineering careers.</li>
-    </ul>
+                <h4>Problem</h4>
 
-    <p>
-        <em>Status: Resume draft — subject to revision.</em>
-    </p>
-</section>
+                <p>
+                    The repair shop receives inquiries through
+                    different channels and needs a central
+                    system to organize and manage repair
+                    requests.
+                </p>
 
+                <h4>Project Goal</h4>
 
+                <p>
+                    Create a simple application that allows
+                    the shop coordinator to review repair
+                    inquiries and manage their status.
+                </p>
 
-<section id="profiles">
-    <h2>Professional Profiles</h2>
+                <h4>Team Collaboration</h4>
 
-    <p>
-        Explore my professional background,
-        technical projects, and development experience.
-    </p>
+                <p>
+                    This project is being developed with a
+                    classmate as part of the IS218 group
+                    project.
+                </p>
 
-    <ul>
-        <li>
-            <a href="https://github.com/mmm286masud">
-                GitHub Profile
-            </a>
-        </li>
+                <h4>Next Steps</h4>
 
-        <li>
-            <a href="YOUR_LINKEDIN_URL">
-                LinkedIn Profile
-            </a>
-        </li>
+                <p>
+                    Complete the application, test its
+                    functionality, and collect customer
+                    feedback.
+                </p>
 
-        <li>
-            <a href="https://mmm286masud.github.io/career-portfolio/">
-                Career Research
-            </a>
-        </li>
-    </ul>
-</section>
+                <div class="project-links">
+
+                    <!-- Replace with actual repository link -->
+
+                    <span class="pending-link">
+                        Repository link pending
+                    </span>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Resume -->
+
+        <section id="resume">
+            <h2>Resume Draft</h2>
+
+            <div class="resume-content">
+
+                <h3>Professional Summary</h3>
+
+                <p>
+                    Information Technology student at NJIT
+                    with interests in software development,
+                    artificial intelligence, networking,
+                    and problem-solving. Experienced in
+                    academic software projects, team
+                    collaboration, and customer service.
+                </p>
+
+                <h3>Education</h3>
+
+                <div class="resume-item">
+
+                    <h4>
+                        New Jersey Institute of Technology
+                    </h4>
+
+                    <p>
+                        Bachelor's Degree in Information
+                        Technology — In Progress
+                    </p>
+
+                </div>
+
+                <div class="resume-item">
+
+                    <h4>County College of Morris</h4>
+
+                    <p>
+                        Associate Degree in Computer Science
+                    </p>
+
+                </div>
+
+                <h3>Technical Skills</h3>
+
+                <div class="skills">
+
+                    <span>Python</span>
+                    <span>C#</span>
+                    <span>JavaScript</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>Unity</span>
+                    <span>Linux</span>
+                    <span>Windows</span>
+                    <span>Networking</span>
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>Software Testing</span>
+                    <span>Debugging</span>
+
+                </div>
+
+                <h3>Work Experience</h3>
+
+                <h4>Macy's — Retail Associate</h4>
+
+                <ul>
+                    <li>
+                        Collaborate with team members.
+                    </li>
+
+                    <li>
+                        Assist customers and resolve problems.
+                    </li>
+
+                    <li>
+                        Support merchandise and inventory
+                        operations.
+                    </li>
+                </ul>
+
+                <h3>Professional Development</h3>
+
+                <ul>
+                    <li>
+                        Preparing for the Cisco CCNA
+                        certification.
+                    </li>
+
+                    <li>
+                        Developing software and game projects.
+                    </li>
+
+                    <li>
+                        Exploring AI software engineering
+                        careers.
+                    </li>
+                </ul>
+
+                <p class="draft-note">
+                    Resume draft — subject to revision.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Professional Profiles -->
+
+        <section id="profiles">
+
+            <h2>Professional Profiles</h2>
+
+            <p>
+                Explore my professional background,
+                technical projects, and development
+                experience.
+            </p>
+
+            <div class="profile-links">
+
+                <a href="https://github.com/mmm286masud"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <!-- Replace with your LinkedIn link -->
+
+                <span class="pending-link">
+                    LinkedIn link pending
+                </span>
+
+                <a href="https://mmm286masud.github.io/career-portfolio/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Career Research
+                </a>
+
+                <a href="https://github.com/mmm286masud/career-portfolio"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Portfolio Repository
+                </a>
+
+            </div>
+
+        </section>
 
     </main>
 
     <footer>
-        <p>Professional Portfolio | Draft</p>
+
+        <p>Designed by Masud Mohammad Amin</p>
+
+        <p>Professional Portfolio — 2026</p>
+
+        <a href="#">Back to top</a>
+
     </footer>
-<script>
-    function switchLayout() {
-        document.body.classList.toggle("layout-b");
-    }
-</script>
+
+    <script>
+
+        function switchLayout() {
+
+            document.body.classList.toggle("layout-b");
+
+            let button = document.getElementById("layoutButton");
+
+            if (document.body.classList.contains("layout-b")) {
+
+                button.textContent = "Switch to Layout A";
+                button.setAttribute("aria-pressed", "true");
+
+            } else {
+
+                button.textContent = "Switch to Layout B";
+                button.setAttribute("aria-pressed", "false");
+
+            }
+        }
+
+    </script>
+
 </body>
 </html>
