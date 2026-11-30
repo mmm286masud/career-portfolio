@@ -3,92 +3,189 @@
     box-sizing: border-box;
 }
 
+:root {
+    --cream: #f5f0e6;
+    --black: #202020;
+    --red: #d94135;
+    --blue: #244ca3;
+    --yellow: #efbd32;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f6f8fb;
-    color: #243044;
+    background-color: var(--cream);
+    color: var(--black);
     line-height: 1.6;
 }
 
 header {
-    background-color: #172b40;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--black);
     color: white;
-    padding: 35px 20px;
+    padding: 50px 25px;
     text-align: center;
+    border-bottom: 10px solid var(--yellow);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: var(--red);
+    border-radius: 50%;
+    top: -65px;
+    left: -40px;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: var(--blue);
+    transform: rotate(45deg);
+    bottom: -65px;
+    right: -25px;
+}
+
+header h1 {
+    position: relative;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    z-index: 1;
 }
 
 nav {
+    position: relative;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 25px;
-    margin-top: 20px;
+    margin-top: 25px;
+    z-index: 1;
 }
 
 nav a {
     color: white;
+    font-weight: bold;
     text-decoration: none;
 }
 
 nav a:hover {
+    color: var(--yellow);
     text-decoration: underline;
 }
 
 main {
     max-width: 1000px;
-    margin: 30px auto;
+    margin: 35px auto;
     padding: 0 20px;
 }
 
 section {
+    position: relative;
     background-color: white;
-    padding: 25px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 2px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+section::before {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 10px;
+    background-color: var(--red);
     margin-bottom: 20px;
-    border: 1px solid #dce3ed;
-    border-radius: 10px;
+}
+
+#projects::before {
+    background-color: var(--blue);
+}
+
+#resume::before {
+    background-color: var(--yellow);
+}
+
+#profiles::before {
+    background-color: var(--black);
 }
 
 h2 {
-    color: #172b40;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+article {
+    padding: 20px;
+    margin-bottom: 25px;
+    border-left: 8px solid var(--blue);
+    background-color: var(--cream);
+}
+
+article:nth-of-type(even) {
+    border-left-color: var(--red);
 }
 
 a {
-    color: #2457a7;
+    color: var(--blue);
+    font-weight: bold;
+}
+
+button {
+    position: relative;
+    padding: 12px 24px;
+    margin-top: 25px;
+    background-color: var(--yellow);
+    color: var(--black);
+    border: 2px solid var(--black);
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1;
+}
+
+button:hover {
+    background-color: white;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px dashed currentColor;
+    outline-offset: 5px;
 }
 
 footer {
     text-align: center;
-    padding: 20px;
-    color: #59677a;
+    padding: 30px;
+    border-top: 2px solid var(--black);
+    background-color: var(--yellow);
 }
 
-@media (max-width: 600px) {
-    nav {
-        gap: 15px;
-    }
-
-    section {
-        padding: 18px;
-    }
-}
-
-button {
-    padding: 10px 20px;
-    margin-top: 20px;
-    background-color: white;
-    color: #172b40;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+/* Layout B */
 
 body.layout-b header {
     position: fixed;
-    width: 250px;
+    width: 260px;
     height: 100vh;
+    overflow-y: auto;
     top: 0;
     left: 0;
+    border-bottom: none;
+    border-right: 10px solid var(--yellow);
+}
+
+body.layout-b header h1 {
+    font-size: 2rem;
 }
 
 body.layout-b nav {
@@ -96,22 +193,39 @@ body.layout-b nav {
 }
 
 body.layout-b main {
-    margin-left: 270px;
+    max-width: 1000px;
+    margin: 35px 25px 35px 285px;
 }
 
 body.layout-b footer {
-    margin-left: 250px;
+    margin-left: 260px;
 }
 
+/* Mobile layout */
+
 @media (max-width: 700px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
     body.layout-b header {
-        position: static;
+        position: relative;
         width: 100%;
         height: auto;
+        border-right: none;
+        border-bottom: 10px solid var(--yellow);
     }
 
     body.layout-b main {
-        margin: 20px auto;
+        margin: 25px auto;
     }
 
     body.layout-b footer {
