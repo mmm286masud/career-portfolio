@@ -78,9 +78,115 @@ positively after checking the updated website.
 
 ## Project Status
 
-The career research website is published, and the
-planning documents and peer-review process are complete.
+## Integrated Build
 
-The finished professional portfolio has not yet been built.
-Automated tests and continuous integration are still planned.
+### Published Professional Portfolio
+
+[View Professional Portfolio](https://mmm286masud.github.io/career-portfolio/portfolio.html)
+
+The professional portfolio presents my technical skills, academic projects, education, professional experience, and career interests to technical recruiters and hiring managers.
+
+### Implemented Features
+
+- About Me section.
+- Creative project case study: Family Sudoku.
+- Group project case study: Bench & Bolt.
+- Individual technical contributions.
+- Résumé and technical project experience.
+- GitHub and LinkedIn professional profiles.
+- Two selectable portfolio layouts.
+- Responsive website design.
+- Keyboard-accessible navigation.
+- Hand-drawn background illustrations and subtle color highlights.
+
+### Creative Project — Family Sudoku
+
+A full-stack Sudoku application that replaces traditional numbers with nine family characters.
+
+My contributions include application development, authentication, database implementation, gameplay logic, character design, interactive controls, and automated testing.
+
+Results:
+
+- 30 automated tests passed.
+- Eight peer usability tasks completed.
+- Character readability improved following peer feedback.
+
+[Integrated Build](https://mmm286masud.github.io/family-sudoku/integrated-build.html) | [GitHub Repository](https://github.com/mmm286masud/family-sudoku)
+
+### Group Project — Bench & Bolt
+
+A bicycle repair inquiry management application developed for a fictional neighborhood repair shop.
+
+My responsibilities include backend development, REST API implementation, SQLite storage, business rules, the Repository Pattern, integration testing, and continuous integration.
+
+Results:
+
+- 21 automated tests passed.
+- 93% backend code coverage.
+- Three merged pull requests.
+- Successful GitHub Actions workflows.
+- Black and Ruff checks passed.
+
+Backend development is complete. Frontend integration and final customer acceptance remain pending.
+
+[GitHub Repository](https://github.com/mmm286masud/group-project-IS218) | [Project Specification](https://github.com/mmm286masud/group-project-IS218/blob/main/spec.md)
+
+### Layout and Design Decisions
+
+Layout A was selected as the default because of its familiar vertical structure, readability, and straightforward navigation.
+
+Layout B remains available as an alternative sidebar layout.
+
+The visual design combines an off-white background, subtle grid patterns, handwritten typography, hand-drawn illustrations, white content boxes, and steel blue highlights.
+
+[Detailed Design Decisions](docs/portfolio-design.md)
+
+### Peer Feedback and Improvements
+
+A classmate identified excessive white space in the original design.
+
+I introduced decorative background patterns and placed content sections inside individual boxes. The classmate reviewed the updated design and confirmed improved readability.
+
+[GitHub Issue #2 — Design Feedback and Retest](https://github.com/mmm286masud/career-portfolio/issues/2)
+
+### Manual Testing Results
+
+| Testing Category | Passed | Total |
+|---|---:|---:|
+| Desktop functionality | 4 | 4 |
+| Mobile responsiveness | 4 | 4 |
+| Keyboard accessibility | 4 | 4 |
+| External links | 4 | 4 |
+| Total | 16 | 16 |
+
+Mobile testing was performed at 375px and 768px widths.
+
+All 16 manual checks passed. Automated accessibility scores and Lighthouse performance measurements were not collected.
+
+### Professional Profiles
+
+- [GitHub](https://github.com/mmm286masud)
+- [LinkedIn](https://www.linkedin.com/in/masud-mohammad-amin-b012b238a)
+
+### Deployment
+
+The portfolio is published using GitHub Pages.
+
+[Successful Deployment Evidence](https://github.com/mmm286masud/career-portfolio/actions/runs/47772187153)
+
+### AI Assistance
+
+AI tools assisted with project planning, implementation guidance, visual design, documentation, and testing strategies.
+
+Implementation decisions, reported testing results, and peer feedback are based on actual project work and available evidence.
+
+### Privacy
+
+Private career reflections and personal circumstances are submitted separately through Canvas.
+
+## Project Status
+
+The professional portfolio and career research website are implemented and published.
+
+Both project case studies, individual contributions, résumé, professional profiles, design documentation, peer feedback, and manual testing results are available for review.
 ```
