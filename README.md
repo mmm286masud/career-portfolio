@@ -113,7 +113,7 @@ Results:
 - Eight peer usability tasks completed.
 - Character readability improved following peer feedback.
 
-[Integrated Build](https://mmm286masud.github.io/family-sudoku/integrated-build.html) | [GitHub Repository](https://github.com/mmm286masud/family-sudoku)
+[Play Family Sudoku online](https://mmm286masud.github.io/family-sudoku/play/) | [Integrated Build](https://mmm286masud.github.io/family-sudoku/integrated-build.html) | [GitHub Repository](https://github.com/mmm286masud/family-sudoku)
 
 ### Group Project — Bench & Bolt
 
