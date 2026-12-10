@@ -94,7 +94,7 @@ The professional portfolio presents my technical skills, academic projects, educ
 - Individual technical contributions.
 - Résumé and technical project experience.
 - GitHub and LinkedIn professional profiles.
-- Two selectable portfolio layouts.
+- Cinematic Arcade layout with dedicated project pages.
 - Responsive website design.
 - Keyboard-accessible navigation.
 - Hand-drawn background illustrations and subtle color highlights.
@@ -135,15 +135,16 @@ Backend development and the repository experiment are complete, and the frontend
 
 [GitHub Repository](https://github.com/mmm286masud/group-project-IS218) | [Project Specification](https://github.com/mmm286masud/group-project-IS218/blob/main/spec.md)
 
+### Additional projects
+
+- [Retro Handheld Gaming Museum](https://mmm286masud.github.io/career-portfolio/retro-handheld-museum.html) documents a museum-style timeline of handheld game systems. [Visit the exhibit](https://mmm286masud.github.io/museum/).
+- [Mammals of New Jersey](https://mmm286masud.github.io/career-portfolio/mammals-of-new-jersey.html) is a scroll-driven field guide to five mammals. [Open the guide](https://mmm286masud.github.io/njmammal/).
+
 ### Layout and Design Decisions
 
-Layout A was selected as the default because of its familiar vertical structure, readability, and straightforward navigation.
+The Cinematic Arcade design puts Family Sudoku in the opening feature, then uses large project artwork and high-contrast links to make the other work easy to scan. Each project has a dedicated page with a direct link to the live work.
 
-Layout B remains available as an alternative sidebar layout.
-
-The visual design combines an off-white background, subtle grid patterns, handwritten typography, hand-drawn illustrations, white content boxes, and steel blue highlights.
-
-[Detailed Design Decisions](docs/portfolio-design.md)
+[Earlier portfolio design and review notes](docs/portfolio-design.md)
 
 ### Peer Feedback and Improvements
 

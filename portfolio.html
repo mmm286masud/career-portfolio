@@ -9,63 +9,86 @@
     <title>Masud Mohammad Amin | Portfolio</title>
 
     <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="arcade.css">
 </head>
 
-<body>
+<body class="arcade arcade-home">
 
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header>
-
-        <h1>Masud Mohammad Amin</h1>
-
-        <p>
-            Information Technology Student |
-            Aspiring AI Software Engineer
-        </p>
-
+    <header class="arcade-topbar">
+        <a class="arcade-brand" href="portfolio.html">Masud Mohammad Amin</a>
         <nav aria-label="Main navigation">
-            <a href="#projects">Case Studies</a>
+            <a href="#projects">Work</a>
             <a href="#about">About</a>
-            <a href="#resume">Resume</a>
+            <a href="#resume">Résumé</a>
             <a href="#profiles">Profiles</a>
         </nav>
-
-        <button id="layoutButton" onclick="switchLayout()" aria-pressed="false">
-            Switch to Layout B
-        </button>
-
     </header>
 
     <main id="main-content" tabindex="-1">
+        <section id="family-sudoku" class="arcade-hero" aria-labelledby="portfolio-title">
+            <img class="arcade-hero-art" src="image/arcade-family-sudoku.webp"
+                width="1395" height="915" alt="Illustrated Family Sudoku ensemble in a sunny village"
+                fetchpriority="high">
+            <div class="arcade-hero-inner">
+                <h1 id="portfolio-title"><span>Masud</span><span>Mohammad</span><span>Amin</span></h1>
+                <p class="arcade-role">Software Engineering Portfolio</p>
+                <div class="arcade-feature">
+                    <h2>Family Sudoku</h2>
+                    <div class="arcade-actions">
+                        <a class="arcade-button" href="family-sudoku.html">View project <span aria-hidden="true">→</span></a>
+                        <a href="https://mmm286masud.github.io/family-sudoku/play/">Play demo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <section class="featured" aria-labelledby="featured-title">
-            <div class="featured-heading">
-                <h2 id="featured-title">Selected work</h2>
-                <a href="#resume">View résumé</a>
-            </div>
-            <div class="featured-grid">
-                <div class="featured-project">
-                    <a class="featured-image" href="family-sudoku.html" aria-label="Family Sudoku case study">
-                        <img src="image/family-sudoku.webp" width="720" height="405" alt="Illustrated Family Sudoku title screen">
-                    </a>
-                    <div class="featured-copy">
-                        <h3><a href="family-sudoku.html">Family Sudoku</a></h3>
-                        <p>A full-stack puzzle game with four levels and private game history.</p>
-                        <a href="https://mmm286masud.github.io/family-sudoku/play/">Play the browser demo</a>
+        <section id="projects" class="arcade-work" aria-labelledby="work-title">
+            <h2 id="work-title">Selected Work</h2>
+
+            <article class="arcade-project" id="bench-and-bolt" aria-labelledby="bench-and-bolt-title">
+                <a class="arcade-project-art" href="bench-and-bolt.html" aria-label="View Bench &amp; Bolt project">
+                    <img src="image/bench-workshop.webp" alt="A bicycle on a stand in the Bench &amp; Bolt workshop" loading="lazy">
+                </a>
+                <div class="arcade-project-copy">
+                    <h3 id="bench-and-bolt-title">Bench &amp; Bolt</h3>
+                    <p>Repair desk and queue management</p>
+                    <div class="arcade-actions">
+                        <a class="arcade-button" href="bench-and-bolt.html">View project <span aria-hidden="true">→</span></a>
+                        <a href="bench-and-bolt-demo.html">Open demo</a>
                     </div>
                 </div>
-                <div class="featured-project">
-                    <a class="featured-image" href="bench-and-bolt.html" aria-label="Bench and Bolt case study">
-                        <img src="image/bench-workshop.webp" width="720" height="405" alt="Bench and Bolt bicycle workshop">
-                    </a>
-                    <div class="featured-copy">
-                        <h3><a href="bench-and-bolt.html">Bench &amp; Bolt</a></h3>
-                        <p>A repair desk for logging bicycle inquiries and managing the queue.</p>
-                        <a href="bench-and-bolt-demo.html">Open the browser demo</a>
+            </article>
+
+            <article class="arcade-project" id="retro-handheld-museum" aria-labelledby="retro-handheld-museum-title">
+                <a class="arcade-project-art" href="retro-handheld-museum.html" aria-label="View Retro Handheld Gaming Museum project">
+                    <img src="image/retro-museum.webp" alt="Illustrated character from the handheld gaming museum" loading="lazy">
+                </a>
+                <div class="arcade-project-copy">
+                    <h3 id="retro-handheld-museum-title">Retro Handheld Gaming Museum</h3>
+                    <p>An interactive exhibit tracing handheld consoles from Game Boy to Nintendo Switch.</p>
+                    <div class="arcade-actions">
+                        <a class="arcade-button" href="retro-handheld-museum.html">View project <span aria-hidden="true">→</span></a>
+                        <a href="https://mmm286masud.github.io/museum/">Visit museum</a>
                     </div>
                 </div>
-            </div>
+            </article>
+
+            <article class="arcade-project" id="mammals-of-new-jersey" aria-labelledby="mammals-of-new-jersey-title">
+                <a class="arcade-project-art" href="mammals-of-new-jersey.html" aria-label="View Mammals of New Jersey project">
+                    <img src="image/new-jersey-mammals.webp" alt="White-tailed deer in woodland brush, photographed by Dmytro Koplyk" loading="lazy">
+                </a>
+                <div class="arcade-project-copy">
+                    <h3 id="mammals-of-new-jersey-title">Mammals of New Jersey</h3>
+                    <p>A scroll-driven field guide to five familiar New Jersey mammals and their habitats.</p>
+                    <p class="arcade-credit">Deer photograph by Dmytro Koplyk, via Unsplash.</p>
+                    <div class="arcade-actions">
+                        <a class="arcade-button" href="mammals-of-new-jersey.html">View project <span aria-hidden="true">→</span></a>
+                        <a href="https://mmm286masud.github.io/njmammal/">Open field guide</a>
+                    </div>
+                </div>
+            </article>
         </section>
 
         <section id="about" aria-labelledby="about-title">
@@ -75,33 +98,6 @@
                 and build web apps with Python, Flask, SQLite, and JavaScript.
                 I am working toward an AI Software Engineer role.
             </p>
-        </section>
-
-        <!-- Projects -->
-
-        <section id="projects">
-
-            <h2>My Projects</h2>
-
-            <article id="family-sudoku" aria-labelledby="family-sudoku-title">
-                <h3 id="family-sudoku-title"><a href="family-sudoku.html">Family Sudoku</a></h3>
-                <p>Traditional Sudoku with family portraits, four levels, and saved player history.</p>
-                <div class="project-links">
-                    <a href="family-sudoku.html">View case study</a>
-                    <a href="https://mmm286masud.github.io/family-sudoku/play/">Play Family Sudoku</a>
-                </div>
-            </article>
-
-            <article id="bench-and-bolt" aria-labelledby="bench-and-bolt-title">
-                <h3 id="bench-and-bolt-title"><a href="bench-and-bolt.html">Bench &amp; Bolt</a></h3>
-                <p>A bicycle repair desk for submitting inquiries, following receipts, and managing the shop queue.</p>
-                <div class="project-links">
-                    <a href="bench-and-bolt.html">View case study</a>
-                    <a href="bench-and-bolt-demo.html">Open Bench & Bolt demo</a>
-                </div>
-            </article>
-
-
         </section>
 
         <section id="review" aria-labelledby="review-title">
@@ -328,28 +324,6 @@
 
     </footer>
 
-    <script>
-
-        function switchLayout() {
-
-            document.body.classList.toggle("layout-b");
-
-            let button = document.getElementById("layoutButton");
-
-            if (document.body.classList.contains("layout-b")) {
-
-                button.textContent = "Switch to Layout A";
-                button.setAttribute("aria-pressed", "true");
-
-            } else {
-
-                button.textContent = "Switch to Layout B";
-                button.setAttribute("aria-pressed", "false");
-
-            }
-        }
-
-    </script>
 
 </body>
 
