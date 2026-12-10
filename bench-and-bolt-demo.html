@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair desk | Bench &amp; Bolt</title>
+  <style>:root {
+  color: #142544;
+  background: #eff5fc;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+header { background: #10274e; color: white; }
+.bar, main { width: min(100% - 2rem, 50rem); margin-inline: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1.2rem; padding: .7rem 0; }
+.bar a { color: white; }
+.brand { font-size: 1.25rem; font-weight: 800; text-decoration: none; }
+nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+nav a { padding-block: .55rem; }
+main { padding-block: 2rem 4rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.12; margin: 0 0 .6rem; }
+a { color: #123f9a; text-underline-offset: .2em; }
+form, #receipt, .queue li { background: white; border: 1px solid #d0dcee; border-radius: .65rem; padding: clamp(1rem, 4vw, 1.6rem); }
+form { display: grid; gap: .45rem; }
+label, dt { font-weight: 700; }
+label:not(:first-child) { margin-top: .55rem; }
+.hint { margin: 0; color: #465777; }
+input, select, textarea, button { font: inherit; border-radius: .35rem; min-height: 2.8rem; }
+input, select, textarea { width: 100%; padding: .55rem .65rem; border: 1px solid #657b9b; color: inherit; background: white; }
+textarea { resize: vertical; }
+button { justify-self: start; margin-top: .55rem; background: #1452c5; color: white; font-weight: 700; border: 0; padding: .6rem 1rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid #1858c5; outline-offset: 3px; }
+header :focus-visible { outline-color: #a9c9ff; }
+.skip { position: absolute; top: .3rem; left: .5rem; background: white; padding: .55rem; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+#feedback { padding: .75rem; background: #fee9e5; color: #7c241a; border-radius: .4rem; }
+.queue { list-style: none; padding: 0; display: grid; gap: .65rem; }
+.queue p { margin: .3rem 0 0; }
+dd { margin: 0 0 .75rem; white-space: pre-wrap; }
+dd, .queue li { overflow-wrap: anywhere; }
+
+.bar, main { width: min(100% - 2rem, 72rem); }
+.desk { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: start; margin-top: 1rem; }
+.panel { background: white; border: 1px solid #d0dcee; border-radius: .85rem; padding: clamp(1rem, 3vw, 1.6rem); }
+.panel h2 { margin: 0 0 .35rem; }
+.panel form { border: 0; padding: 0; }
+.queue li { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .65rem 1rem; }
+.queue li > div { min-width: 0; }
+.repair-status { padding: .3rem .7rem; border-radius: 1rem; background: #e0edff; color: #153c84; font-weight: 700; }
+@media (max-width: 45rem) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+:root{background:#edf3fa;color:#142544}
+body{min-height:100vh;background:radial-gradient(ellipse at top right,#dceaff 0,transparent 58%)}
+header{border-bottom:3px solid #659cff}
+.bar{min-height:4.4rem;gap:.8rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;letter-spacing:-.03em}
+.brand-mark{display:grid;place-items:center;width:2rem;height:2rem;background:#265cb1;border-radius:.55rem;font-size:.72rem;letter-spacing:.02em}
+nav{align-items:center;gap:.6rem}
+nav a,nav button{padding:.35rem .65rem;border-radius:.4rem;text-decoration:none;min-height:0}
+nav a[aria-current="page"],nav a:hover{background:#254a7e}
+nav button{margin:0;background:transparent;border:1px solid #7595c2;font-weight:600}
+main{padding-top:clamp(1.6rem,5vw,3.5rem)}
+.page-intro p,.panel>p{color:#465777}
+.demo-note{font-size:.9rem;margin:0 0 1.5rem}
+.demo-note a{margin-left:.35rem}
+.desk{gap:1.2rem}
+.panel,#receipt{border-radius:1rem;box-shadow:0 6px 20px #1436660b}
+.panel>p{margin:.35rem 0 1rem}
+#intake button{justify-self:stretch}
+.queue li{padding:1rem;background:#f7faff}
+.queue li a{font-weight:750}
+.queue li:has(.repair-status[data-status="Completed"]) .repair-status{background:#daf2e6;color:#136341}
+.repair-status[data-status="Accepted"]{background:#dceaff;color:#173e80}
+.repair-status[data-status="Declined"]{background:#eceff4;color:#46536a}
+#receipt #status-form{border:0;border-top:1px solid #d0dcee;padding:1rem 0 0;border-radius:0}
+.login-page .page-intro{display:none}
+.login-card{max-width:32rem;margin:clamp(.5rem,5vw,3rem) auto;padding:clamp(1.4rem,5vw,2.5rem);background:white;border:1px solid #d0dcee;border-radius:1.2rem;box-shadow:0 18px 50px #16355d16}
+.login-card .brand-mark{width:3rem;height:3rem;color:#fff;font-size:1rem;margin-bottom:1rem}
+.login-card h1{font-size:clamp(1.8rem,6vw,2.55rem)}
+.login-card p{color:#465777}
+.login-card form{border:0;padding:0;margin:1.35rem 0 1rem}
+.login-card button{justify-self:stretch;margin-top:.45rem}
+.login-foot{font-size:.86rem;border-top:1px solid #e2e9f2;padding-top:1rem;margin-bottom:0}
+@media(max-width:38rem){.bar{padding:.75rem 0}.bar nav{width:100%}.login-card{margin-top:.5rem}}
+
+/* Workshop design */
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#152823;background:#eef0e8}
+body{background:#eef0e8}
+header{background:#142923;border-color:#f28d58;color:#fff}
+.bar{width:min(100% - 2.5rem,76rem);min-height:4.8rem}
+.brand{font-size:1.35rem}
+.brand-mark,.login-card .brand-mark{background:#ed8d5d;color:#162923;border-radius:.32rem}
+main{width:min(100% - 2.5rem,76rem);padding-block:2rem 4rem}
+a{color:#285a4b}
+header a:focus-visible,header button:focus-visible{outline-color:#ffd4b5}
+nav a[aria-current="page"],nav a:hover{background:#315347}
+nav button{border-color:#76938a}
+.page-intro{padding:clamp(1.4rem,4vw,2.55rem);background:#1d352c;color:#fff;border-radius:1rem;margin-bottom:1.35rem}
+.page-intro h1,.login-card h1{letter-spacing:-.065em;font-weight:800}
+.page-intro p,.page-intro a{color:#e0ebe5}
+.page-intro .demo-note{margin:0}
+.panel,#receipt,.queue li{border-color:#d7ded5;box-shadow:none}
+.panel{padding:clamp(1.1rem,3vw,1.8rem)}
+.panel>p,.hint,.login-card p{color:#465950}
+.panel h2{letter-spacing:-.04em;font-size:1.45rem}
+input,select,textarea{border-color:#7b8c83;background:#fcfdfa}
+button,#intake button{background:#255747}
+button:hover{filter:brightness(1.12)}
+.queue li{background:#f2f6f0}
+.repair-status{background:#f7e7d5;color:#6d4128}
+.repair-status[data-status="Accepted"]{background:#e0ecfa;color:#204e76}
+:focus-visible{outline-color:#a44723}
+.login-card{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);max-width:68rem;padding:0;margin:clamp(.5rem,5vw,3rem) auto;border:0;border-radius:1.2rem;overflow:hidden;box-shadow:0 24px 55px #19352825}
+.workshop-photo{min-height:32rem;background:#20372f url("image/bench-workshop.webp") center/cover no-repeat}
+.login-content{padding:clamp(1.65rem,5vw,3.6rem);align-self:center}
+.login-card h1{font-size:clamp(2rem,4.5vw,3.3rem)}
+.login-card .brand-mark{margin-bottom:1.15rem}
+.login-card form{gap:.8rem}
+.login-card form button{margin:0;padding:.75rem;text-align:left}
+.login-card form button:first-child{background:#f29462;color:#1a3028}
+.login-card form button span{display:block;font-size:.84rem;font-weight:500;margin-top:.15rem}
+.login-card .login-foot{margin-top:1.5rem;border-color:#d7ded5}
+@media(max-width:47rem){
+  .login-card{grid-template-columns:1fr}
+  .workshop-photo{min-height:0;aspect-ratio:2.2}
+  .bar,main{width:min(100% - 1.5rem,76rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .panel,.login-content,.page-intro{animation:appear .25s ease-out both}
+  @keyframes appear{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+
+.login-card{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);max-width:74rem}
+.login-content{padding:clamp(1.5rem,5vw,3.75rem)}
+.login-card form{gap:.48rem}
+.login-card form label{margin-top:.35rem}
+.login-card form button[type="submit"]{text-align:center;margin-top:.65rem;min-height:3.15rem}
+.password-field{position:relative}
+.password-field input{padding-right:4.5rem}
+.login-card .password-field button{position:absolute;right:.3rem;top:.28rem;min-height:2.2rem;padding:.25rem .6rem;background:#e8f0ea;color:#255747}
+.demo-credentials{padding:1rem;background:#eef4ec;border:1px solid #d7ded5;border-radius:.55rem}
+.demo-credentials p{margin:.35rem 0;font-size:.9rem;overflow-wrap:anywhere}
+.demo-credentials button{padding:.2rem 0;min-height:2rem;background:none;color:#255747;text-decoration:underline;margin:0}
+#login-error{margin:.3rem 0;background:#fee9e5;color:#7c241a;padding:.55rem;border-radius:.35rem;font-size:.9rem}
+@media(max-width:47rem){.login-card{grid-template-columns:1fr}}
+.payment-panel{border-top:1px solid #d0dcee;margin-top:1.3rem;padding-top:1.15rem}
+.payment-panel h3{margin:0;font-size:1.3rem}
+.payment-panel form{border:0;padding:0;max-width:24rem;margin-bottom:.75rem}
+.payment-panel .hint{margin-top:.6rem;font-size:.9rem}
+.card-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.card-fields label{display:block;margin-bottom:.25rem}
+#checkout-form h4{margin:.25rem 0;font-size:1.15rem}
+#fill-test-card{background:#e8f0ea;color:#255747}
+#reset-history{border:1px solid #d7ded5;border-radius:1rem;padding:1.5rem;width:min(30rem,calc(100% - 2rem));color:#152823}
+#reset-history::backdrop{background:#142923aa}
+#reset-history h2{margin-top:0}
+#reset-history form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem;border:0;padding:0}
+#reset-history button[value="cancel"]{background:#e8f0ea;color:#255747}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="bench-and-bolt-demo.html"><span class="brand-mark" aria-hidden="true">B&amp;B</span>Bench &amp; Bolt</a>
+      <nav aria-label="Repair desk navigation" id="staff-nav" hidden>
+        <a href="bench-and-bolt-demo.html">Intake</a>
+        <a href="?view=queue">Repair queue</a>
+        <button id="reset-demo" type="button" hidden>Reset demo history</button>
+        <button id="sign-out" type="button">Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <dialog id="reset-history" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset demo history?</h2>
+    <p>This clears all demo repair requests, invoices and payment records in this browser.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="reset">Clear demo history</button>
+    </form>
+  </dialog>
+  <main id="main" tabindex="-1">
+    <div class="page-intro"><h1>Repair desk</h1>
+    <p class="demo-note"><strong>Browser demo.</strong> Use fictional rider labels. Repairs stay in this browser. <a href="portfolio.html#bench-and-bolt">Back to portfolio</a></p></div>
+    <p id="feedback" role="alert" hidden></p>
+
+    <noscript><p>Enable JavaScript to load and save repair inquiries.</p></noscript>
+  </main>
+<template id="login-template">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="workshop-photo" aria-hidden="true"></div>
+    <div class="login-content">
+    <span class="brand-mark" aria-hidden="true">B&amp;B</span>
+    <h1 id="login-title">Bench &amp; Bolt Repair</h1>
+    <p>Sign in to request a repair or manage the shop queue.</p>
+    <form id="demo-sign-in">
+      <label for="account-role">Account type</label>
+      <select id="account-role" name="role"><option value="customer">Customer</option><option value="staff">Staff</option></select>
+      <label for="account-email">Email address</label>
+      <input id="account-email" name="email" type="email" required autocomplete="off" spellcheck="false" placeholder="customer@benchbolt.example">
+      <label for="account-password">Password</label>
+      <div class="password-field">
+        <input id="account-password" name="password" type="password" required autocomplete="off">
+        <button type="button" id="toggle-password" aria-controls="account-password">Show</button>
+      </div>
+      <p id="login-error" role="alert" hidden></p>
+      <button type="submit">Sign in</button>
+    </form>
+    <aside class="demo-credentials" aria-label="Demo credentials">
+      <strong>Try a demo account</strong>
+      <p>Email <code id="demo-email">customer@benchbolt.example</code><br>Password <code>BenchDemo24!</code></p>
+      <button type="button" id="fill-demo">Use demo credentials</button>
+    </aside>
+    <p class="login-foot">This demo runs in your browser. Use the sample credentials above. <a href="portfolio.html#bench-and-bolt">Back to portfolio</a></p>
+    </div>
+  </section>
+</template>
+<template id="intake-template">
+    <div class="desk">
+    <section class="panel" aria-labelledby="intake-title">
+    <h2 id="intake-title">Repair intake</h2>
+    <p>Add a fictional repair to the shop queue.</p>
+    <form id="intake">
+      <label for="rider_label">Fictional rider label</label>
+      <input id="rider_label" name="rider_label" placeholder="Rider 014" required>
+      <label for="bicycle_type">Bicycle type</label>
+      <select id="bicycle_type" name="bicycle_type" required>
+        <option value="">Choose a type</option>
+        <option value="city">City / commuter bike</option>
+        <option value="road">Road bike</option>
+        <option value="mountain">Mountain bike</option>
+        <option value="hybrid">Hybrid bike</option>
+        <option value="gravel">Gravel bike</option>
+        <option value="electric">Electric bike (e-bike)</option>
+        <option value="bmx">BMX bike</option>
+        <option value="folding">Folding bike</option>
+        <option value="other">Other bicycle</option>
+      </select>
+      <label for="repair_description">Repair description</label>
+      <p class="hint" id="description-hint">Up to 240 characters.</p>
+      <textarea id="repair_description" name="repair_description" rows="4" required aria-describedby="description-hint"></textarea>
+      <label for="preferred_day">Preferred day (optional)</label>
+      <p class="hint" id="day-hint">Up to 40 characters. The shop can confirm timing separately.</p>
+      <input id="preferred_day" name="preferred_day" aria-describedby="day-hint">
+      <button disabled>Save repair inquiry</button>
+    </form>
+    </section>
+    <section class="panel" aria-labelledby="queue-title">
+      <h2 id="queue-title">Repair queue</h2>
+      <p id="progress" role="status">Loading repairs…</p>
+      <ul id="queue" class="queue" aria-label="Repair queue"></ul>
+    </section>
+    </div>
+</template>
+<template id="queue-template">
+    <section class="panel" aria-label="Repair requests">
+      <p>Open a repair to see its details.</p>
+      <p id="progress" role="status">Loading repairs…</p>
+      <ul id="queue" class="queue"></ul>
+    </section>
+</template>
+<template id="receipt-template">
+    <p><a href="?view=queue">Back to repair queue</a></p>
+    <p id="progress" role="status">Loading repair…</p>
+    <section id="receipt" aria-labelledby="receipt-title" hidden>
+      <h2 id="receipt-title">Repair #</h2>
+      <dl id="details"></dl>
+      <p id="next"></p>
+      <form id="status-form" hidden>
+        <label for="status">Change status</label>
+        <select id="status" name="status" required></select>
+        <button>Save status</button>
+      </form>
+      <section class="payment-panel" aria-labelledby="payment-title">
+        <h3 id="payment-title">Payment</h3>
+        <p id="payment-summary"></p>
+        <form id="price-form" hidden>
+          <label for="repair-price">Repair total (USD)</label>
+          <input id="repair-price" name="price" type="number" min="0.01" max="100000" step="0.01" required placeholder="45.00">
+          <button>Save repair total</button>
+        </form>
+        <form id="checkout-form" hidden aria-labelledby="checkout-title">
+          <h4 id="checkout-title">Card payment</h4>
+          <p class="hint">Demo checkout. Use the test card below. Do not enter a real card.</p>
+          <label for="card-name">Name on card</label>
+          <input id="card-name" type="text" autocomplete="off" required placeholder="Demo Customer">
+          <label for="card-number">Card number</label>
+          <input id="card-number" type="text" inputmode="numeric" autocomplete="off" required placeholder="4242 4242 4242 4242" maxlength="23">
+          <div class="card-fields">
+            <div><label for="card-expiry">Expiration date</label><input id="card-expiry" type="text" inputmode="numeric" autocomplete="off" required placeholder="MM/YY" maxlength="5"></div>
+            <div><label for="card-cvc">Security code</label><input id="card-cvc" type="text" inputmode="numeric" autocomplete="off" required placeholder="123" maxlength="4"></div>
+          </div>
+          <button id="fill-test-card" type="button">Use test card</button>
+          <button id="pay-demo" type="submit">Pay demo invoice</button>
+        </form>
+        <p class="hint">No real charges. Card fields are never sent or saved.</p>
+      </section>
+    </section>
+</template>
+<script type="module">
+const params = new URLSearchParams(location.search);
+const id = params.get("repair");
+const view = id !== null ? "receipt" : params.get("view") === "queue" ? "queue" : "intake";
+const main = document.querySelector("main");
+const sessionKey = "bench-and-bolt-demo-staff-v1";
+const role = sessionStorage.getItem(sessionKey);
+const isCustomer = role === "customer";
+const signedIn = isCustomer || role === "staff";
+
+function renderPage() {
+  const page = signedIn ? view : "login";
+  main.dataset.page = page;
+  main.dataset.repairId = id ?? "";
+  main.classList.toggle("login-page", !signedIn);
+  main.append(document.getElementById(page + "-template").content.cloneNode(true));
+
+  if (!signedIn) {
+    const form = document.getElementById("demo-sign-in");
+    const { role: accountType, email, password } = form.elements;
+    const error = document.getElementById("login-error");
+    const demoEmail = () => accountType.value + "@benchbolt.example";
+    const demoPassword = "BenchDemo24!";
+    accountType.addEventListener("change", () => {
+      email.placeholder = demoEmail();
+      document.getElementById("demo-email").textContent = demoEmail();
+      email.value = "";
+      password.value = "";
+      error.hidden = true;
+    });
+    document.getElementById("fill-demo").addEventListener("click", () => {
+      email.value = demoEmail();
+      password.value = demoPassword;
+      error.hidden = true;
+      form.querySelector('[type="submit"]').focus();
+    });
+    document.getElementById("toggle-password").addEventListener("click", (event) => {
+      const show = password.type === "password";
+      password.type = show ? "text" : "password";
+      event.currentTarget.textContent = show ? "Hide" : "Show";
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (email.value.trim().toLowerCase() !== demoEmail() || password.value !== demoPassword) {
+        error.textContent = "That email or password does not match this demo account.";
+        error.hidden = false;
+        return;
+      }
+      sessionStorage.setItem(sessionKey, accountType.value);
+      location.reload();
+    });
+    return;
+  }
+
+  const headings = { intake: "Repair desk", queue: "Repair queue", receipt: "Repair receipt" };
+  main.querySelector("h1").textContent = headings[view];
+  if (view === "receipt") document.getElementById("receipt-title").textContent = "Repair #" + id;
+  const nav = document.getElementById("staff-nav");
+  nav.hidden = false;
+  if (!isCustomer) {
+    const resetButton = document.getElementById("reset-demo");
+    const resetDialog = document.getElementById("reset-history");
+    resetButton.hidden = false;
+    resetButton.addEventListener("click", () => {
+      resetDialog.returnValue = "cancel";
+      resetDialog.showModal();
+    });
+    resetDialog.addEventListener("close", () => {
+      if (resetDialog.returnValue !== "reset") return;
+      localStorage.removeItem(storageKey);
+      location.assign("bench-and-bolt-demo.html?view=queue");
+    });
+  }
+  if (isCustomer) {
+    main.querySelector("h1").textContent = { intake: "Request a repair", queue: "My repairs", receipt: "Repair receipt" }[view];
+    nav.querySelector("a:first-child").textContent = "Request repair";
+    nav.querySelector("a:nth-child(2)").textContent = "My repairs";
+    const queueTitle = document.getElementById("queue-title");
+    if (queueTitle) queueTitle.textContent = "My repairs";
+    const backLink = main.querySelector('a[href="?view=queue"]');
+    if (backLink) backLink.textContent = "Back to my repairs";
+  }
+  nav.querySelector(view === "intake" ? "a:first-child" : "a:nth-child(2)").setAttribute("aria-current", "page");
+  document.getElementById("sign-out").addEventListener("click", () => {
+    sessionStorage.removeItem(sessionKey);
+    location.assign("bench-and-bolt-demo.html");
+  });
+}
+
+renderPage();
+
+export const allowedStatuses = {
+  "Pending review": ["Accepted", "Declined"],
+  Accepted: ["Completed"],
+  Declined: [],
+  Completed: [],
+};
+
+const bicycleTypes = {
+  "city": "City / commuter bike",
+  "road": "Road bike",
+  "mountain": "Mountain bike",
+  "hybrid": "Hybrid bike",
+  "gravel": "Gravel bike",
+  "electric": "Electric bike (e-bike)",
+  "bmx": "BMX bike",
+  "folding": "Folding bike",
+  "other": "Other bicycle"
+};
+
+export function validateRepair(repair) {
+  if (!repair.rider_label.trim()) return ["rider_label", "Enter a fictional rider label."];
+  if (!Object.hasOwn(bicycleTypes, repair.bicycle_type)) {
+    return ["bicycle_type", "Choose a bicycle type."];
+  }
+  if (!repair.repair_description.trim() || [...repair.repair_description].length > 240) {
+    return ["repair_description", "Enter a repair description of 1–240 characters."];
+  }
+  if ([...repair.preferred_day].length > 40) {
+    return ["preferred_day", "Enter a preferred day of 40 characters or fewer."];
+  }
+  return null;
+}
+
+const storageKey = "bench-and-bolt-demo-repairs-v1";
+
+async function repairApi(path = "", method = "GET", data) {
+  const repairs = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+  const visibleRepairs = isCustomer ? repairs.filter((item) => item.owner === "demo-customer") : repairs;
+  if (method === "GET" && !path) return visibleRepairs;
+
+  if (method === "POST" && !path) {
+    const error = validateRepair(data);
+    if (error) throw new Error(error[1]);
+    const repair = {
+      ...Object.fromEntries(Object.entries(data).map(([key, value]) => [key, value.trim()])),
+      id: Math.max(0, ...repairs.map((item) => item.id)) + 1,
+      status: "Pending review",
+      owner: isCustomer ? "demo-customer" : "staff",
+    };
+    repairs.unshift(repair);
+    localStorage.setItem(storageKey, JSON.stringify(repairs));
+    return repair;
+  }
+
+  const id = Number(path.split("/")[1]);
+  const repair = visibleRepairs.find((item) => item.id === id);
+  if (!repair) throw new Error("Repair inquiry not found in this browser.");
+  if (method === "GET") return repair;
+
+  if (path.endsWith("/price")) {
+    if (isCustomer) throw new Error("Only staff can set a repair total.");
+    if (!["Accepted", "Completed"].includes(repair.status) || repair.paidAt) {
+      throw new Error("This repair total cannot be changed.");
+    }
+    if (!Number.isInteger(data.cents) || data.cents < 1 || data.cents > 10000000) {
+      throw new Error("Enter a repair total from $0.01 to $100,000.");
+    }
+    repair.priceCents = data.cents;
+    localStorage.setItem(storageKey, JSON.stringify(repairs));
+    return repair;
+  }
+  if (path.endsWith("/payment")) {
+    if (!isCustomer || !["Accepted", "Completed"].includes(repair.status) || !repair.priceCents) {
+      throw new Error("This repair is not ready for a customer payment.");
+    }
+    if (!repair.paidAt) {
+      repair.paidAt = new Date().toISOString();
+      localStorage.setItem(storageKey, JSON.stringify(repairs));
+    }
+    return repair;
+  }
+  if (isCustomer) throw new Error("Only staff can update a repair status.");
+  if (!allowedStatuses[repair.status].includes(data.status)) {
+    throw new Error("That status change is not allowed.");
+  }
+  repair.status = data.status;
+  localStorage.setItem(storageKey, JSON.stringify(repairs));
+  return repair;
+}
+
+function feedback(message = "") {
+  const element = document.querySelector("#feedback");
+  element.hidden = !message;
+  element.textContent = message;
+}
+
+function connectIntake() {
+  const form = document.querySelector("#intake");
+  const button = form.querySelector("button");
+  button.disabled = false;
+  form.addEventListener("input", (event) => {
+    event.target.removeAttribute("aria-invalid");
+    event.target.removeAttribute("aria-errormessage");
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    feedback();
+    const repair = Object.fromEntries(new FormData(form));
+    const error = validateRepair(repair);
+    if (error) {
+      const [field, message] = error;
+      const input = form.elements.namedItem(field);
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-errormessage", "feedback");
+      feedback(message);
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    try {
+      const saved = await repairApi("", "POST", repair);
+      window.location.assign("?repair=" + saved.id);
+    } catch (error) {
+      feedback(error.message);
+      button.disabled = false;
+    }
+  });
+}
+
+async function loadQueue() {
+  const progress = document.querySelector("#progress");
+  const list = document.querySelector("#queue");
+  const repairs = await repairApi();
+  for (const repair of repairs) {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "?repair=" + repair.id;
+    link.textContent = `#${repair.id} · ${repair.rider_label}`;
+    const summary = document.createElement("p");
+    summary.textContent = `${bicycleTypes[repair.bicycle_type] ?? repair.bicycle_type} · ${repair.repair_description}`;
+    const info = document.createElement("div");
+    info.append(link, summary);
+    const status = document.createElement("span");
+    status.className = "repair-status";
+    status.dataset.status = repair.status;
+    status.textContent = repair.status;
+    row.append(info, status);
+    list.append(row);
+  }
+  progress.textContent = repairs.length ? "" : "No repair inquiries yet.";
+}
+
+const nextSteps = {
+  "Pending review": "Review the inquiry and choose whether the shop can take the job.",
+  Accepted: "Mark the inquiry Completed once the repair is finished. Confirm timing separately.",
+  Declined: "This inquiry is closed.",
+  Completed: "This repair is complete.",
+};
+
+async function connectReceipt(id) {
+  const progress = document.querySelector("#progress");
+  const details = document.querySelector("#details");
+  const form = document.querySelector("#status-form");
+  const select = form.querySelector("select");
+  const button = form.querySelector("button");
+  const path = "/" + id;
+  const priceForm = document.querySelector("#price-form");
+  const payButton = document.querySelector("#pay-demo");
+  const checkout = document.querySelector("#checkout-form");
+  const cardName = document.querySelector("#card-name");
+  const cardNumber = document.querySelector("#card-number");
+  const expiry = document.querySelector("#card-expiry");
+  const cvc = document.querySelector("#card-cvc");
+  const testCard = { name: "Demo Customer", number: "4242424242424242", expiry: "12/30", cvc: "123" };
+  const summary = document.querySelector("#payment-summary");
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  function renderPayment(repair) {
+    const total = repair.priceCents ? money.format(repair.priceCents / 100) : "";
+    summary.textContent = repair.paidAt ? "Demo payment received · " + total
+      : !total ? "Staff has not set a repair total yet."
+      : "Amount due · " + total;
+    priceForm.hidden = isCustomer || Boolean(repair.paidAt) || !["Accepted", "Completed"].includes(repair.status);
+    checkout.hidden = !isCustomer || !total || Boolean(repair.paidAt) || !["Accepted", "Completed"].includes(repair.status);
+    payButton.textContent = total ? "Pay " + total + " (demo)" : "Pay demo invoice";
+    priceForm.elements.price.value = repair.priceCents ? (repair.priceCents / 100).toFixed(2) : "";
+  }
+
+  async function savePaymentAction(action, data, message) {
+    feedback();
+    try {
+      render(await repairApi(path + action, "PATCH", data));
+      progress.textContent = message;
+    } catch (error) {
+      feedback(error.message);
+    }
+  }
+
+  priceForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const cents = Math.round(priceForm.elements.price.valueAsNumber * 100);
+    savePaymentAction("/price", { cents }, "Repair total saved.");
+  });
+  document.querySelector("#fill-test-card").addEventListener("click", () => {
+    feedback();
+    cardName.value = testCard.name;
+    cardNumber.value = testCard.number.match(/.{4}/g).join(" ");
+    expiry.value = testCard.expiry;
+    cvc.value = testCard.cvc;
+    payButton.focus();
+  });
+
+  checkout.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const matchesTestCard = cardName.value.trim() === testCard.name
+      && cardNumber.value.replace(/\s/g, "") === testCard.number
+      && expiry.value.trim() === testCard.expiry
+      && cvc.value.trim() === testCard.cvc;
+    checkout.reset();
+    if (!matchesTestCard) {
+      feedback("Use the supplied test card for this demo checkout.");
+      cardName.focus();
+      return;
+    }
+    payButton.disabled = true;
+    savePaymentAction("/payment", {}, "Demo payment saved.").finally(() => {
+      payButton.disabled = false;
+      if (checkout.hidden) {
+        progress.setAttribute("tabindex", "-1");
+        progress.focus();
+      }
+    });
+  });
+
+  function render(repair) {
+    const fields = [
+      ["Rider label", repair.rider_label],
+      ["Bicycle type", bicycleTypes[repair.bicycle_type] ?? repair.bicycle_type],
+      ["Description", repair.repair_description],
+      ["Preferred day (request only)", repair.preferred_day || "None provided"],
+      ["Current status", repair.status],
+    ];
+    details.replaceChildren();
+    for (const [label, value] of fields) {
+      const term = document.createElement("dt");
+      const description = document.createElement("dd");
+      term.textContent = label;
+      description.textContent = value;
+      details.append(term, description);
+    }
+    document.querySelector("#next").textContent = isCustomer
+      ? (repair.status === "Completed" ? "Your repair is complete." : "")
+      : (nextSteps[repair.status] || "");
+    const options = isCustomer ? [] : (allowedStatuses[repair.status] || []);
+    select.replaceChildren(new Option("Choose a status", ""), ...options.map((status) => new Option(status)));
+    form.hidden = options.length === 0;
+    renderPayment(repair);
+    document.querySelector("#receipt").hidden = false;
+  }
+
+  render(await repairApi(path));
+  progress.textContent = "";
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    feedback();
+    button.disabled = true;
+    try {
+      const saved = await repairApi(path + "/status", "PATCH", { status: select.value });
+      render(saved);
+      progress.textContent = "Status saved: " + saved.status;
+      if (form.hidden) {
+        document.querySelector("h1").setAttribute("tabindex", "-1");
+        document.querySelector("h1").focus();
+      } else {
+        select.focus();
+      }
+    } catch (error) {
+      feedback(error.message);
+      try {
+        render(await repairApi(path));
+      } catch {
+        // Keep the current details visible if the refresh fails.
+      }
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+if (signedIn) {
+  const page = document.querySelector("main").dataset;
+  if (page.page === "intake") connectIntake();
+  const loading = ["queue", "intake"].includes(page.page) ? loadQueue() :
+    page.page === "receipt" ? connectReceipt(page.repairId) : null;
+  loading?.catch((error) => {
+    document.querySelector("#progress").textContent = "";
+    feedback(error.message);
+  });
+}
+
+</script>
+</body>
+</html>

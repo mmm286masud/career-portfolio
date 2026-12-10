@@ -25,8 +25,8 @@
         </p>
 
         <nav aria-label="Main navigation">
+            <a href="#projects">Case Studies</a>
             <a href="#about">About</a>
-            <a href="#projects">Projects</a>
             <a href="#resume">Resume</a>
             <a href="#profiles">Profiles</a>
         </nav>
@@ -39,39 +39,48 @@
 
     <main id="main-content" tabindex="-1">
 
-        <!-- About Me -->
+        <section class="featured" aria-labelledby="featured-title">
+            <div class="featured-heading">
+                <h2 id="featured-title">Selected work</h2>
+                <a href="#resume">View résumé</a>
+            </div>
+            <div class="featured-grid">
+                <div class="featured-project">
+                    <a class="featured-image" href="#family-sudoku" aria-label="Family Sudoku case study">
+                        <img src="image/family-sudoku.webp" width="720" height="405" alt="Illustrated Family Sudoku title screen">
+                    </a>
+                    <div class="featured-copy">
+                        <h3><a href="#family-sudoku">Family Sudoku</a></h3>
+                        <p>A full-stack puzzle game with four levels and private game history.</p>
+                        <a href="#family-sudoku">Read the case study</a>
+                    </div>
+                </div>
+                <div class="featured-project">
+                    <a class="featured-image" href="#bench-and-bolt" aria-label="Bench and Bolt case study">
+                        <img src="image/bench-workshop.webp" width="720" height="405" alt="Bench and Bolt bicycle workshop">
+                    </a>
+                    <div class="featured-copy">
+                        <h3><a href="#bench-and-bolt">Bench &amp; Bolt</a></h3>
+                        <p>A repair desk for logging bicycle inquiries and managing the queue.</p>
+                        <a href="bench-and-bolt-demo.html">Open the browser demo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <section id="about">
-
-            <h2>About Me</h2>
-
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About &amp; target role</h2>
             <p>
-                I am an Information Technology student at
-                New Jersey Institute of Technology interested
-                in software development, artificial intelligence,
-                and networking.
+                I study Information Technology at New Jersey Institute of Technology
+                and build web apps with Python, Flask, SQLite, and JavaScript.
+                I am working toward an AI Software Engineer role.
             </p>
-
             <p>
-                I enjoy developing applications, exploring new
-                technologies, and solving technical problems.
-                My goal is to become an AI Software Engineer.
+                Gamma's AI Engineer posting includes building evaluations for AI-generated
+                features. In Family Sudoku, I checked AI-assisted changes using browser
+                walkthroughs, automated tests, and feedback from a player.
             </p>
-
-            <h3>Target role</h3>
-            <p>
-                I am working toward an AI Software Engineer role. One responsibility in
-                Gamma's AI Engineer posting is building evaluations for AI-generated
-                features. Family Sudoku shows how I approach a related task: checking
-                AI-assisted changes with browser walkthroughs, automated tests, and
-                feedback from a player.
-            </p>
-            <p><a href="https://careers.gamma.app/ai-engineer">Gamma AI Engineer posting</a></p>
-            <p class="project-links">
-                <a href="#family-sudoku">Family Sudoku case study</a>
-                <a href="#bench-and-bolt">Bench &amp; Bolt case study</a>
-            </p>
-
+            <p><a href="https://careers.gamma.app/ai-engineer">Read the Gamma AI Engineer posting</a></p>
         </section>
 
         <!-- Projects -->
@@ -255,7 +264,8 @@
 
                 <div class="project-links">
 
-                    <a href="https://github.com/mmm286masud/group-project-IS218#installation">Try Bench &amp; Bolt locally</a>
+                    <a href="bench-and-bolt-demo.html">Try the browser demo</a>
+                    <a href="https://github.com/mmm286masud/group-project-IS218#installation">Run the Flask app locally</a>
                     <a href="https://github.com/mmm286masud/group-project-IS218/pull/4">Frontend integration</a>
                     <a href="https://github.com/mmm286masud/group-project-IS218" target="_blank"
                         rel="noopener noreferrer">

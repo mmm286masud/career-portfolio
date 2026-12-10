@@ -174,6 +174,8 @@ All 16 manual checks passed. Automated accessibility scores and Lighthouse perfo
 
 ### Deployment
 
+[Demo links and Flask hosting setup](docs/demo-hosting.md)
+
 The portfolio is published using GitHub Pages.
 
 [Successful Deployment Evidence](https://github.com/mmm286masud/career-portfolio/actions/runs/47772187153)
