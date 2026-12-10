@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Family Sudoku | Masud Mohammad Amin</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <nav aria-label="Project navigation">
+            <a href="portfolio.html#projects">← Portfolio projects</a>
+            <a href="portfolio.html#resume">Résumé</a>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <article aria-labelledby="project-title">
+            <section class="case-hero">
+                <div>
+                    <p class="project-type">Full-stack puzzle game</p>
+                    <h1 id="project-title">Family Sudoku</h1>
+                    <p>Traditional Sudoku with family portraits, four levels, and saved player history.</p>
+                    <div class="case-actions">
+                        <a class="case-demo" href="https://mmm286masud.github.io/family-sudoku/play/">Play Family Sudoku</a>
+                        <a href="https://github.com/mmm286masud/family-sudoku">Source code</a>
+                    </div>
+                </div>
+                <img src="image/family-sudoku.webp" width="720" height="405" alt="Family Sudoku’s illustrated title screen">
+            </section>
+            <section class="case-details" aria-label="Case study">
+                <h2>Problem and working solution</h2>
+                <p>
+                    I wanted to make Sudoku feel more playful by replacing digits with
+                    family portraits. I built a Flask app with four levels, private
+                    accounts, and saved completions. Players place portraits with
+                    drag-and-drop or number keys. The game resumes at the next
+                    unfinished level. The online demo includes two local profiles,
+                    saved boards, editable display names, and a dated game history.
+                </p>
+
+                <h2>My contribution and design decision</h2>
+                <p>
+                    I designed the character-based game and built the Flask routes,
+                    Sudoku validation, SQLite storage, and browser controls. I kept
+                    solution checking on the server so it can validate the original
+                    clues and the row, column, and box rules before saving a result.
+                    My Game History retrieves results for the signed-in account.
+                </p>
+
+                <h2>What changed after feedback</h2>
+                <p>
+                    A classmate found that the original full-body sprites were hard to
+                    distinguish inside small cells. I switched to head portraits, and
+                    the classmate reported that they were easier to see on the retry.
+                    I later added optional number badges and light-blue matching cells.
+                    Clicking a side portrait now highlights matches without placing it.
+                </p>
+                <p>
+                    The GitHub issue below covers a separate change to the research
+                    site. I added a board preview, and the classmate reported that it
+                    made the game concept easier to understand.
+                </p>
+
+                <h2>Checks and AI assistance</h2>
+                <p>
+                    Codex assisted with implementation and debugging. ImageGen helped
+                    create the title artwork. I checked keyboard entry, drag-and-drop,
+                    and match highlighting in Edge. All 31 automated tests passed.
+                    The history test saves a result, signs out, checks that a second
+                    account cannot see it, and confirms that the original account can
+                    find it after signing back in. The latest highlights were checked
+                    in the browser; a new classmate retry has not been confirmed.
+                </p>
+
+                <div class="skills" aria-label="Family Sudoku technologies">
+                    <span>Python</span><span>Flask</span><span>SQLite</span>
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    <span>pytest</span><span>GitHub Actions</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://mmm286masud.github.io/family-sudoku/play/">Play Family Sudoku online</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku#run-the-game-locally">Run the Flask app locally</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku">Source code</a>
+                    <a href="https://mmm286masud.github.io/family-sudoku/integrated-build.html">Build and earlier playtest</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku/issues/1#issuecomment-7109340284">Preview issue and reviewer retry</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku/blob/main/tests/test_security.py#L74">Saved history test</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku/actions/workflows/tests.yml">Automated test runs</a>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>Masud Mohammad Amin · <a href="portfolio.html#projects">All projects</a></p>
+    </footer>
+</body>
+</html>

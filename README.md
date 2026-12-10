@@ -101,7 +101,7 @@ The professional portfolio presents my technical skills, academic projects, educ
 
 ### Creative Project — Family Sudoku
 
-[Read the Family Sudoku case study](https://mmm286masud.github.io/career-portfolio/portfolio.html#family-sudoku)
+[Read the Family Sudoku case study](https://mmm286masud.github.io/career-portfolio/family-sudoku.html)
 
 A full-stack Sudoku application that replaces traditional numbers with nine family characters.
 
@@ -117,7 +117,7 @@ Results:
 
 ### Group Project — Bench & Bolt
 
-[Read the Bench & Bolt case study](https://mmm286masud.github.io/career-portfolio/portfolio.html#bench-and-bolt)
+[Read the Bench & Bolt case study](https://mmm286masud.github.io/career-portfolio/bench-and-bolt.html)
 
 A bicycle repair inquiry management application developed for a fictional neighborhood repair shop.
 

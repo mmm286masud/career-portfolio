@@ -922,3 +922,59 @@ body.layout-b footer {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.project-page header nav {
+    margin-top: 0;
+}
+
+.project-page .case-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(18px, 4vw, 54px);
+}
+
+.case-hero h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 6px 0 12px;
+}
+
+.case-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.case-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.case-demo {
+    display: inline-block;
+    background: #244f70;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.case-demo:hover {
+    background: #183850;
+    color: white;
+}
+
+.case-details h2:not(:first-child) {
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .project-page .case-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
