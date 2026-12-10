@@ -13,6 +13,8 @@
 
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <header>
 
         <h1>Masud Mohammad Amin</h1>
@@ -35,7 +37,7 @@
 
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
 
         <!-- About Me -->
 
@@ -56,6 +58,20 @@
                 My goal is to become an AI Software Engineer.
             </p>
 
+            <h3>Target role</h3>
+            <p>
+                I am working toward an AI Software Engineer role. One responsibility in
+                Gamma's AI Engineer posting is building evaluations for AI-generated
+                features. Family Sudoku shows how I approach a related task: checking
+                AI-assisted changes with browser walkthroughs, automated tests, and
+                feedback from a player.
+            </p>
+            <p><a href="https://careers.gamma.app/ai-engineer">Gamma AI Engineer posting</a></p>
+            <p class="project-links">
+                <a href="#family-sudoku">Family Sudoku case study</a>
+                <a href="#bench-and-bolt">Bench &amp; Bolt case study</a>
+            </p>
+
         </section>
 
         <!-- Projects -->
@@ -64,128 +80,78 @@
 
             <h2>My Projects</h2>
 
-            <article>
-
+            <article id="family-sudoku" aria-labelledby="family-sudoku-title">
                 <span class="project-number">01</span>
+                <h3 id="family-sudoku-title">Family Sudoku</h3>
+                <p class="project-type">Creative Project · Full-stack web app</p>
 
-                <h3>Family Sudoku</h3>
-
-                <p class="project-type">Creative Project</p>
-
-                <span class="status">Completed</span>
-
-                <h4>Project Overview</h4>
-
+                <h4>Problem and working solution</h4>
                 <p>
-                    Family Sudoku is a creative version of
-                    traditional Sudoku that replaces numbers
-                    with nine different family characters.
+                    I wanted to make Sudoku feel more playful by replacing digits with
+                    family portraits. I built a Flask app with four levels, private
+                    accounts, and saved completions. Players place portraits with
+                    drag-and-drop or number keys. The game resumes at the next
+                    unfinished level.
                 </p>
 
-                <h4>Project Goal</h4>
-
+                <h4>My contribution and design decision</h4>
                 <p>
-                    The goal is to make Sudoku more visually
-                    engaging while maintaining its original
-                    puzzle rules.
+                    I designed the character-based game and built the Flask routes,
+                    Sudoku validation, SQLite storage, and browser controls. I kept
+                    solution checking on the server so it can validate the original
+                    clues and the row, column, and box rules before saving a result.
+                    My Game History retrieves results for the signed-in account.
                 </p>
 
-                <h4>Design Decisions</h4>
-
+                <h4>What changed after feedback</h4>
                 <p>
-                    Each family character has a unique
-                    appearance to help players distinguish
-                    between characters. AI-assisted design
-                    was explored during development.
+                    A classmate found that the original full-body sprites were hard to
+                    distinguish inside small cells. I switched to head portraits, and
+                    the classmate reported that they were easier to see on the retry.
+                    I later added optional number badges and light-blue matching cells.
+                    Clicking a side portrait now highlights matches without placing it.
+                </p>
+                <p>
+                    The GitHub issue below covers a separate change to the research
+                    site. I added a board preview, and the classmate reported that it
+                    made the game concept easier to understand.
                 </p>
 
-
-                <h4>My Personal Contributions</h4>
-
-                <ul>
-                    <li>Designed and developed the Family Sudoku concept.</li>
-                    <li>Created nine distinct family characters.</li>
-                    <li>Developed Sudoku gameplay and puzzle validation.</li>
-                    <li>Implemented user registration and authentication.</li>
-                    <li>Developed the Flask backend and SQLite database.</li>
-                    <li>Implemented saved games and progress tracking.</li>
-                    <li>Developed drag-and-drop and click-to-select controls.</li>
-                    <li>Created automated functionality and security tests.</li>
-                </ul>
-
-                <h4>Design Experiment</h4>
-
+                <h4>Checks and AI assistance</h4>
                 <p>
-                    I compared drag-and-drop interaction with
-                    click-to-select placement. Classmate feedback
-                    indicated a preference for drag-and-drop.
-                    Both interaction methods were retained to
-                    provide flexibility.
+                    Codex assisted with implementation and debugging. ImageGen helped
+                    create the title artwork. I checked keyboard entry, drag-and-drop,
+                    and match highlighting in Edge. All 31 automated tests passed.
+                    The history test saves a result, signs out, checks that a second
+                    account cannot see it, and confirms that the original account can
+                    find it after signing back in. The latest highlights were checked
+                    in the browser; a new classmate retry has not been confirmed.
                 </p>
 
-                <h4>User Feedback and Improvements</h4>
-
-                <p>
-                    Initial feedback indicated that the characters
-                    were difficult to distinguish on the Sudoku board.
-                    I introduced clearer character portraits while
-                    retaining animated full-body characters alongside
-                    the board.
-                </p>
-
-                <h4>Project Results</h4>
-
-                <ul>
-                    <li>30 automated tests passed.</li>
-                    <li>All eight peer usability tasks completed.</li>
-                    <li>Improved character readability after feedback.</li>
-                    <li>Completed the local application and project documentation.</li>
-                </ul>
-
-                <h4>Technology Stack</h4>
-
-                <div class="skills">
-                    <span>Python</span>
-                    <span>Flask</span>
-                    <span>SQLite</span>
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>Pytest</span>
-                    <span>GitHub Actions</span>
-                    <span>Pixel Art</span>
+                <div class="skills" aria-label="Family Sudoku technologies">
+                    <span>Python</span><span>Flask</span><span>SQLite</span>
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    <span>pytest</span><span>GitHub Actions</span>
                 </div>
-
-
                 <div class="project-links">
-
-                    <a href="https://mmm286masud.github.io/family-sudoku/integrated-build.html" target="_blank"
-                        rel="noopener noreferrer">
-                        Integrated Build
-                    </a>
-
-                    <a href="https://github.com/mmm286masud/family-sudoku" target="_blank" rel="noopener noreferrer">
-                        GitHub Repository
-                    </a>
-
-                    <a href="https://mmm286masud.github.io/family-sudoku/" target="_blank" rel="noopener noreferrer">
-                        Project Research
-                    </a>
-
+                    <a href="https://github.com/mmm286masud/family-sudoku#run-the-game-locally">Try Family Sudoku locally</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku">Source code</a>
+                    <a href="https://mmm286masud.github.io/family-sudoku/integrated-build.html">Build and earlier playtest</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku/issues/1#issuecomment-7109340284">Preview issue and reviewer retry</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku/blob/main/tests/test_security.py#L74">Saved history test</a>
+                    <a href="https://github.com/mmm286masud/family-sudoku/actions/workflows/tests.yml">Automated test runs</a>
                 </div>
-
             </article>
 
-
-            <article>
+            <article id="bench-and-bolt" aria-labelledby="bench-and-bolt-title">
 
                 <span class="project-number">02</span>
 
-                <h3>Bench &amp; Bolt</h3>
+                <h3 id="bench-and-bolt-title">Bench &amp; Bolt</h3>
 
                 <p class="project-type">Group Project</p>
 
-                <span class="status">Backend Completed</span>
+                <span class="status">Frontend and backend merged</span>
 
                 <h4>Project Overview</h4>
 
@@ -282,14 +248,15 @@
                 <h4>Current Status</h4>
 
                 <p>
-                    The backend implementation and design pattern
-                    experiment are complete. Frontend integration,
-                    browser testing, and final customer acceptance
-                    remain pending.
+                    The repair frontend has been merged. My documented checks cover
+                    the backend and repository experiment. Final customer acceptance
+                    has not been confirmed.
                 </p>
 
                 <div class="project-links">
 
+                    <a href="https://github.com/mmm286masud/group-project-IS218#installation">Try Bench &amp; Bolt locally</a>
+                    <a href="https://github.com/mmm286masud/group-project-IS218/pull/4">Frontend integration</a>
                     <a href="https://github.com/mmm286masud/group-project-IS218" target="_blank"
                         rel="noopener noreferrer">
                         GitHub Repository
@@ -317,11 +284,28 @@
 
         </section>
 
+        <section id="review" aria-labelledby="review-title">
+            <h2 id="review-title">Portfolio Review</h2>
+            <p>
+                A classmate said the first layout had too much empty space. I added a
+                subtle sketchbook background and put the text in solid white panels
+                so it stays legible over the illustration. I kept the vertical layout
+                as the default so a hiring manager can scan projects and evidence in
+                order. On the retry, the classmate said the updated portfolio was easier
+                to read.
+            </p>
+            <p class="project-links">
+                <a href="https://github.com/mmm286masud/career-portfolio/issues/2">Portfolio feedback issue</a>
+                <a href="https://github.com/mmm286masud/career-portfolio/issues/2#issuecomment-7283414160">Classmate retest</a>
+                <a href="https://github.com/mmm286masud/career-portfolio/blob/main/docs/portfolio-design.md">Design and testing notes</a>
+            </p>
+        </section>
+
         <!-- Resume -->
 
         <section id="resume">
 
-            <h2>Resume Draft</h2>
+            <h2>Résumé</h2>
 
             <div class="resume-content">
 
@@ -403,7 +387,7 @@
                         <li>Implemented authentication, persistent storage,
                             and interactive gameplay.</li>
 
-                        <li>Passed 30 automated functionality and
+                        <li>Passed 31 automated functionality and
                             security tests.</li>
 
                         <li>Improved usability based on peer feedback.</li>
@@ -472,9 +456,6 @@
 
                 </ul>
 
-                <p class="draft-note">
-                    Resume draft — subject to revision.
-                </p>
 
             </div>
 
@@ -498,7 +479,6 @@
                     GitHub
                 </a>
 
-                <!-- Add your LinkedIn profile here -->
                 <a href="https://www.linkedin.com/in/masud-mohammad-amin-b012b238a" target="_blank"
                     rel="noopener noreferrer">
                     LinkedIn

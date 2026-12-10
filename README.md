@@ -101,19 +101,23 @@ The professional portfolio presents my technical skills, academic projects, educ
 
 ### Creative Project — Family Sudoku
 
+[Read the Family Sudoku case study](https://mmm286masud.github.io/career-portfolio/portfolio.html#family-sudoku)
+
 A full-stack Sudoku application that replaces traditional numbers with nine family characters.
 
 My contributions include application development, authentication, database implementation, gameplay logic, character design, interactive controls, and automated testing.
 
 Results:
 
-- 30 automated tests passed.
+- 31 automated tests passed in the final game build.
 - Eight peer usability tasks completed.
 - Character readability improved following peer feedback.
 
 [Integrated Build](https://mmm286masud.github.io/family-sudoku/integrated-build.html) | [GitHub Repository](https://github.com/mmm286masud/family-sudoku)
 
 ### Group Project — Bench & Bolt
+
+[Read the Bench & Bolt case study](https://mmm286masud.github.io/career-portfolio/portfolio.html#bench-and-bolt)
 
 A bicycle repair inquiry management application developed for a fictional neighborhood repair shop.
 
@@ -127,7 +131,7 @@ Results:
 - Successful GitHub Actions workflows.
 - Black and Ruff checks passed.
 
-Backend development is complete. Frontend integration and final customer acceptance remain pending.
+Backend development and the repository experiment are complete, and the frontend was merged. Final customer acceptance has not been confirmed.
 
 [GitHub Repository](https://github.com/mmm286masud/group-project-IS218) | [Project Specification](https://github.com/mmm286masud/group-project-IS218/blob/main/spec.md)
 
