@@ -397,3 +397,31 @@
         padding: 18px 16px 22px;
     }
 }
+
+/* Keep artwork and copy on the same centerline as the header and project cards. */
+@media (min-width: 1600px) {
+    .arcade-home .arcade-hero {
+        --hero-gutter: calc((100% - 1440px) / 2);
+        min-height: 720px;
+        background: radial-gradient(ellipse at 60% 50%, #102530, #081520 72%);
+    }
+
+    .arcade-hero-art {
+        inset: 50% var(--hero-gutter) auto auto;
+        width: min(68%, 1040px);
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transform: translateY(-50%);
+        mask-image:
+            linear-gradient(to right, transparent, black 33%, black 92%, transparent),
+            linear-gradient(to bottom, transparent, black 5%, black 94%, transparent);
+        mask-composite: intersect;
+    }
+
+    .arcade .arcade-hero::after {
+        inset: 0 var(--hero-gutter);
+        background: linear-gradient(90deg, #081520 12%, #081520db 31%, transparent 60%);
+    }
+}
