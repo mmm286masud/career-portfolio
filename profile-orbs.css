@@ -1,0 +1,161 @@
+.profile-orbs {
+    --orb-size: clamp(6.5rem, 9.5vw, 8.5rem);
+    --orb-gap: clamp(2.35rem, 4vw, 3.75rem);
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+}
+
+.arcade-hero .profile-orbs__title {
+    margin: 0 0 16px;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--accent);
+    font: 700 0.82rem/1.3 system-ui, sans-serif;
+    letter-spacing: 0.15em;
+}
+
+.profile-orbs__title::before,
+.profile-orbs__title::after {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.65;
+}
+
+.profile-orbs__row {
+    display: flex;
+    gap: var(--orb-gap);
+}
+
+.profile-orbs__link {
+    --rim: #ffe079;
+    --light: #fff1b1;
+    --shine: #62646a;
+    --middle: #202229;
+    --base: #080910;
+    --arm: #c18b36;
+    --arm-shine: #ffe2a0;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    border-radius: 18px;
+    color: #f5f8fa;
+    text-decoration: none;
+    text-shadow: 0 1px 5px #07121c;
+    font-weight: 750;
+}
+
+.profile-orbs__link[data-orb="linkedin"] {
+    --rim: #59cfff;
+    --light: #d8f6ff;
+    --shine: #2488cf;
+    --middle: #0b4481;
+    --base: #03152e;
+    --arm: #207eb4;
+    --arm-shine: #96e7ff;
+}
+
+.profile-orbs__link:hover {
+    color: var(--rim);
+}
+
+.profile-orbs__stage {
+    position: relative;
+    display: block;
+    width: var(--orb-size);
+    height: var(--orb-size);
+    pointer-events: none;
+}
+
+.profile-orbs__shadow {
+    position: absolute;
+    inset: auto 14% -8% 14%;
+    height: 16%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #000c, transparent 72%);
+}
+
+.profile-orbs__body {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--rim);
+    color: white;
+    background: radial-gradient(ellipse at 34% 22%, var(--shine), var(--middle) 44%, var(--base) 77%);
+    box-shadow: inset 0 0 12px color-mix(in srgb, var(--rim) 35%, transparent),
+        inset 0 -3px 2px color-mix(in srgb, var(--rim) 40%, transparent),
+        0 0 6px var(--rim), 0 0 22px color-mix(in srgb, var(--rim) 27%, transparent);
+}
+
+.profile-orbs__body::before,
+.profile-orbs__body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.profile-orbs__body::before {
+    inset: 2px;
+    background: radial-gradient(ellipse at 50% 96%, color-mix(in srgb, var(--rim) 45%, transparent), transparent 47%);
+    box-shadow: 0 0 28px 4px color-mix(in srgb, var(--rim) 55%, transparent);
+    opacity: var(--orb-glow, 0);
+}
+
+.profile-orbs__body::after {
+    inset: 5% 14% 53%;
+    transform: rotate(-16deg);
+    background: linear-gradient(171deg, var(--light), #ffffff38 33%, #ffffff05 85%);
+    opacity: 0.55;
+}
+
+.profile-orbs__mark {
+    position: relative;
+    z-index: 1;
+    width: 48%;
+    filter: drop-shadow(0 2px 3px #0008);
+}
+
+.profile-orbs__linkedin-cutout {
+    fill: #104c86;
+}
+
+.profile-orbs__arms {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.profile-orbs__arm-outline { stroke: #0a1323; }
+.profile-orbs__arm-color { stroke: var(--arm); }
+.profile-orbs__arm-shine { stroke: var(--arm-shine); opacity: 0.68; }
+
+.profile-orbs__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+}
+
+.profile-orbs__label svg {
+    width: 12px;
+    color: var(--rim);
+}
+
+@media (max-width: 760px) {
+    .profile-orbs {
+        --orb-size: clamp(4.75rem, 20vw, 6.5rem);
+        --orb-gap: clamp(1.5rem, 5vw, 2.35rem);
+    }
+}
