@@ -1,3 +1,5 @@
+**Live site:** [Open my portfolio](https://mmm286masud.github.io/career-portfolio/portfolio.html)
+
 # IS218 Career Portfolio Research
 
 ## Project Overview
@@ -81,8 +83,6 @@ positively after checking the updated website.
 ## Integrated Build
 
 ### Published Professional Portfolio
-
-[View Professional Portfolio](https://mmm286masud.github.io/career-portfolio/portfolio.html)
 
 The professional portfolio presents my technical skills, academic projects, education, professional experience, and career interests to technical recruiters and hiring managers.
 
