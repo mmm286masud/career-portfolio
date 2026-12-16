@@ -18,7 +18,7 @@
 
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="arcade-topbar">
+    <header id="portfolio-top" class="arcade-topbar" tabindex="-1">
         <a class="arcade-brand" href="portfolio.html">Masud Mohammad Amin</a>
         <nav aria-label="Main navigation">
             <a href="#projects">Work</a>
@@ -392,11 +392,24 @@
 
         <p>Professional Portfolio — 2026</p>
 
-        <a href="#">Back to top</a>
-
     </footer>
 
+    <a class="back-to-top" href="#portfolio-top" hidden>
+        <span aria-hidden="true">↑</span> Back to top
+    </a>
 
+
+    <script>
+        const backToTop = document.querySelector(".back-to-top");
+
+        function updateBackToTop() {
+            backToTop.hidden = window.scrollY <= 1;
+        }
+
+        window.addEventListener("scroll", updateBackToTop, { passive: true });
+        window.addEventListener("pageshow", updateBackToTop);
+        updateBackToTop();
+    </script>
 </body>
 
 </html>

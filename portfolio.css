@@ -978,3 +978,37 @@ body.layout-b footer {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.arcade-home .back-to-top {
+    position: fixed;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border: 2px solid #fcd78d;
+    border-radius: 0.65rem;
+    background: #261c37;
+    color: #fff1d4;
+    box-shadow: 0 3px 0 #100b18, 0 5px 12px #100b1860;
+    font-size: 0.875rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.arcade-home .back-to-top[hidden] {
+    display: none;
+}
+
+.arcade-home .back-to-top:hover {
+    background: #453054;
+    color: #fff1d4;
+}
+
+.arcade-home .back-to-top:focus-visible {
+    outline: 3px solid #fff1d4;
+    outline-offset: 3px;
+}
