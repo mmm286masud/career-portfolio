@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kazudoku | Masud Mohammad Amin</title>
+    <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="arcade.css">
+</head>
+<body class="arcade project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <nav aria-label="Project navigation">
+            <a href="portfolio.html#kazudoku">← Portfolio projects</a>
+            <a href="portfolio.html#resume">Résumé</a>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <article aria-labelledby="project-title">
+            <section class="case-hero">
+                <div>
+                    <p class="project-type">Full-stack spatial logic game</p>
+                    <h1 id="project-title">Kazudoku</h1>
+                    <p>Seat a family on irregular boards by working through clues about who sits next to whom.</p>
+                    <div class="case-actions">
+                        <a class="case-demo" href="https://mmm286masud.github.io/family-sudoku/kazudoku/">Play Kazudoku</a>
+                        <a href="https://github.com/mmm286masud/family-sudoku/tree/main/research-site/kazudoku">Source code</a>
+                    </div>
+                </div>
+                <img src="image/kazudoku-preview.png" width="1440" height="900"
+                    alt="The Family Reunion puzzle with an irregular seating board, a character tray, and five clues">
+            </section>
+            <section class="case-details" aria-label="Case study">
+                <h2>Designing the puzzles</h2>
+                <p>Kazudoku has five hand-authored puzzles. Each family member occupies one seat, some seats can stay
+                    empty, and locked characters anchor the clues. The game supports touch, keyboard, and drag-and-drop,
+                    with Undo and a hint that highlights one compatible seat.</p>
+
+                <h2>Validating play and saved progress</h2>
+                <p>A JavaScript engine handles moves and checks each puzzle for a unique solution. The public demo runs
+                    as a guest game on GitHub Pages. The Flask edition uses the same level data to verify completions
+                    and stores signed-in progress in separate SQLite tables alongside Family Sudoku.</p>
+
+                <h2>Testing the release</h2>
+                <p>The release passed 49 Python tests and 30 JavaScript tests. Chromium checks covered all five puzzles,
+                    keyboard and touch play, saved progress, and account isolation.</p>
+                <div class="skills" aria-label="Kazudoku technologies">
+                    <span>JavaScript</span><span>HTML</span><span>CSS</span><span>Python</span>
+                    <span>Flask</span><span>SQLite</span><span>pytest</span><span>GitHub Actions</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/mmm286masud/family-sudoku/blob/main/docs/kazudoku-release.md">Release checks</a>
+                    <a href="family-sudoku.html">Family Sudoku case study</a>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>Masud Mohammad Amin · <a href="portfolio.html#projects">All projects</a></p>
+    </footer>
+</body>
+</html>
